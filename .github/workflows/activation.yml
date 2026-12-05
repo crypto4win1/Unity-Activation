@@ -1,4 +1,4 @@
-name: Unity Activation
+name: Acquire Unity License
 
 on:
   workflow_dispatch:
@@ -7,8 +7,11 @@ jobs:
   activation:
     runs-on: ubuntu-latest
     steps:
-      - name: Check environment
-        run: |
-          echo "GitHub Actions is working"
-          uname -m
-          echo "Activation environment ready"
+      - name: Request activation file
+        uses: game-ci/unity-request-activation-file@v2
+
+      - name: Upload activation file
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity-Activation
+          path: Unity_v*.alf
