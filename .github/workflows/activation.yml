@@ -1,0 +1,14 @@
+name: Unity Activation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  activation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check environment
+        run: |
+          echo "GitHub Actions is working"
+          uname -m
+          echo "Activation environment ready"
